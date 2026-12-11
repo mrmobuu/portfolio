@@ -4,6 +4,8 @@
 export type Commit = {
   title: string;
   org: string;
+  // Employer website, used for the JSON-LD Organization.
+  orgUrl?: string;
   period: string;
   head?: boolean;
   note?: string;
@@ -32,7 +34,7 @@ export const profile = {
   xHandle: "@MrM0bu",
   role: "Full-stack engineer",
   summary:
-    "I build products end to end, from the first design decision to the thing people use every day. At Pragati Defence I designed and built the company's ERP from scratch: the schema, auth, APIs and the screens people now work in. Before that, three years at ZS Associates doing the same at team scale: re-architecting services, building dashboards and mentoring junior developers.",
+    "I build products end to end, from the first design decision to the thing people use every day. I'm a full-stack developer at Blue Matter. Before that, at Pragati Defence I designed and built the company's ERP from scratch: the schema, auth, APIs and the screens people now work in. Earlier, three years at ZS Associates doing the same at team scale: re-architecting services, building dashboards and mentoring junior developers.",
   // Canonical public origin, no trailing slash. Used for metadata, sitemap and robots.txt.
   url: "https://www.mrmobu.me",
   email: "adamyabansal@gmail.com",
@@ -76,10 +78,17 @@ export const profile = {
 // Newest first, like `git log`. Education is the root commit.
 export const career: Commit[] = [
   {
+    title: "Full Stack Developer",
+    org: "Blue Matter",
+    orgUrl: "https://bluematterconsulting.com",
+    period: "Nov 2026 - Present",
+    head: true,
+    bullets: [],
+  },
+  {
     title: "Technical Consultant",
     org: "Pragati Defence",
-    period: "Jun 2026 - Present",
-    head: true,
+    period: "Jun 2026 - Nov 2026",
     bullets: [
       "Architected and developed an end-to-end ERP platform, digitizing **8 business modules** and replacing Excel-based workflows with centralized, role-based systems supporting **100+ business transactions**.",
       "Modernized the company's digital platform by migrating its business-facing website from WordPress to Next.js, while independently designing and implementing the production ERP backend using Node.js, Express.js and PostgreSQL, with JWT authentication, database-backed sessions, RBAC and API security controls.",
@@ -115,6 +124,9 @@ export const career: Commit[] = [
     bullets: [],
   },
 ];
+
+// The HEAD commit. Feeds the meta description and JSON-LD worksFor.
+export const currentRole = career.find((c) => c.head) ?? career[0];
 
 export const projects: Project[] = [
   {

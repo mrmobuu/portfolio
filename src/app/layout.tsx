@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Martian_Mono } from "next/font/google";
 import { THEME_KEY } from "@/components/theme";
-import { profile } from "@/data/resume";
+import { currentRole, profile } from "@/data/resume";
 import "./globals.css";
 
 const martian = Martian_Mono({
@@ -23,7 +23,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 const title = `${profile.name} (${profile.nickname}) - ${profile.role}`;
-const description = `${profile.name} is a ${profile.role.toLowerCase()} building ERP systems, React and Angular dashboards, and Node.js services. Technical Consultant at Pragati Defence, previously at ZS Associates.`;
+const description = `${profile.name} is a ${profile.role.toLowerCase()} at ${currentRole.org}, previously at Pragati Defence and ZS Associates, with experience building ERP systems, React and Angular dashboards, and Node.js services.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     ...profile.aliases,
     profile.role,
     "software engineer",
+    currentRole.org,
     "Pragati Defence",
     "ZS Associates",
     "NIT Raipur",

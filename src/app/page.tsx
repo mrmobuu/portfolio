@@ -6,7 +6,7 @@ import { Projects } from "@/components/Projects";
 import { Stack } from "@/components/Stack";
 import { StatusBar } from "@/components/StatusBar";
 import type { Metadata } from "next";
-import { profile, stack } from "@/data/resume";
+import { currentRole, profile, stack } from "@/data/resume";
 
 // Canonical lives here, not in the layout, so the noindex 404 page doesn't inherit it.
 export const metadata: Metadata = {
@@ -56,7 +56,8 @@ const structuredData = {
           url: "https://www.nitrr.ac.in",
           sameAs: "https://en.wikipedia.org/wiki/National_Institute_of_Technology,_Raipur",
         },
-        // Former employer. schema.org has no pastEmployer, and alumniOf accepts any Organization.
+        // Former employers. schema.org has no pastEmployer, and alumniOf accepts any Organization.
+        { "@type": "Organization", name: "Pragati Defence" },
         {
           "@type": "Organization",
           name: "ZS Associates",
@@ -64,7 +65,11 @@ const structuredData = {
           sameAs: "https://en.wikipedia.org/wiki/ZS_Associates",
         },
       ],
-      worksFor: { "@type": "Organization", name: "Pragati Defence" },
+      worksFor: {
+        "@type": "Organization",
+        name: currentRole.org,
+        ...(currentRole.orgUrl && { url: currentRole.orgUrl }),
+      },
       knowsAbout: stack.flatMap((group) => group.items),
       sameAs: profile.links.map((l) => l.url),
     },
